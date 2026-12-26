@@ -9,25 +9,29 @@
 }:
 
 let
-  version = "1.1";
+  version = "1.2";
 
   src = fetchFromGitHub {
     owner = "tfc";
     repo = "pandoc-drawio-filter";
-    rev = version;
-    sha256 = "sha256-2XJSAfxqEmmamWIAM3vZqi0mZjUUugmR3zWw8Imjadk=";
+    tag = version;
+    hash = "sha256-Xe+WhlMu8p+pa/c+oe3yuvqKYx6FTjxHlAhE4GRacF0=";
   };
 
   pandoc-drawio-filter = python3Packages.buildPythonApplication {
-    format = "setuptools";
     pname = "pandoc-drawio-filter";
 
     inherit src version;
+    pyproject = true;
 
-    propagatedBuildInputs = [
+    build-system = [ python3Packages.setuptools ];
+
+    dependencies = [
       drawio-headless
       python3Packages.pandocfilters
     ];
+
+    nativeCheckInputs = [ python3Packages.pytestCheckHook ];
 
     passthru.tests.example-doc =
       let
